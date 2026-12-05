@@ -1,0 +1,129 @@
+HISTORICAL / SUPERSEDED — retained for the pre-pivot prototype only.
+Do not follow this file as current implementation or build guidance.
+The Facet-only PRODUCT_SPEC.md, ARCHITECTURE.md, DEVELOPMENT_STATUS.md,
+AGENTS.md, TESTING.md, BUILD.md and LICENSES.md now govern the project.
+No implementation milestone is currently approved. See DEVELOPMENT_STATUS.md.
+The descriptions below may lag the last interrupted prototype changes.
+
+PHOTO WORKBENCH — guided selection prototype
+
+UPDATED CUSTOMER JOURNEY
+The interface is now a four-step flow, rather than a toolbar of engine commands:
+1. Import a shoot: select a folder; originals stay in place.
+2. Choose your approach: group repeated shots or review individually. A delivery
+   target is optional and never automatically rejects photographs.
+3. Find your keepers: browse photo cards, compare a sequence, and keep one or more
+   photographs. Left/right arrow keys move within a sequence. Filters show all
+   moments, sequences, or moments containing keepers. Scroll to see more cards.
+4. Export your selection: inspect the count and copy only approved image files.
+
+The people-identification option is visibly unavailable until implemented.
+Engine names, command-line configuration, JSON import, and experimental numerical
+checks are no longer exposed as customer controls. Existing backend adapters and
+their tests remain available for development.
+
+With the full analysis engine absent, grouping uses actual EXIF capture times
+and camera identity: at most 2 seconds between shots and 12 seconds per sequence.
+No filesystem timestamp substitution, no invented visual similarity or ranking.
+Photos without usable metadata stay individual. Same-model cameras without serial
+numbers cannot be reliably distinguished. RAW metadata extraction still depends
+on the native processing integration; the fallback does not develop RAW files.
+
+DEPENDENCIES
+All Python packages, including the earlier prototype's dependencies, are installed
+in .venv/Lib/site-packages and launched with .venv/Scripts/python.exe. No global
+Python package installation is needed. A virtual environment is itself a local
+directory. .uv-cache is only a project-local download cache, not a global install.
+
+The developer notes below describe the underlying prototype and limitations.
+The former direct-analysis buttons are no longer present in the customer UI.
+
+START
+Double-click "Start Workbench.cmd" in this directory.
+The Python environment and four pinned dependencies have been installed locally.
+No cloud service, telemetry, model download, or original-file modification is used
+by this workbench. Source photographs remain in place.
+
+TRY IT NOW
+Follow the four steps above. sample_shoot contains generated patterns without
+capture timestamps; these remain individual photographs. Automated tests create
+temporary JPEG fixtures with real EXIF timestamps to verify sequence grouping.
+
+No photographs? Run:
+  .venv\Scripts\python.exe tools\make_sample_shoot.py
+Then open sample_shoot in the application. These generated patterns are clearly
+synthetic; they are for trying previews, selections and numerical checks, not for
+evaluating AI grouping or face recognition. They are not preassigned fake groups.
+
+Run the automated checks:
+  .venv\Scripts\python.exe -m unittest discover -s tests -v
+The tests create temporary synthetic images and exercise real Facet numerical
+functions. They prove plumbing, not usefulness on weddings or recognition quality.
+
+CONNECT PELLI
+The local checkout contains source, not a compiled command-line engine. Rust
+and its Windows C++ build prerequisites were not present at implementation time.
+The adapter expects the cull-cli binary pelli-cull.exe, NOT the desktop app exe.
+With the upstream-supported Rust toolchain and Windows compiler installed:
+  cargo build --release -p cull-cli
+Run that command inside Pelli-Instant. The pinned toolchain is in
+Pelli-Instant/rust-toolchain.toml. This native build has NOT been performed here.
+Prepare the Standard models using the upstream instructions in
+Pelli-Instant/models/README.md and its scripts/fetch-models.mjs script.
+Model downloads and native build dependencies are separate from Python setup.
+The UI automatically finds Pelli-Instant/target/release/pelli-cull.exe, or a path
+configured through PHOTOGRAPH_CULL_ENGINE. When all Standard model files exist,
+Prepare my review uses that engine. These are developer setup details; customers
+will need a packaged build. No executable picker or JSON importer is shown.
+
+Pelli gets a dedicated persistent database/cache under .workbench/shoots. It runs
+its full baseline pipeline with two workers and background mode. The workbench
+does not start its development HTTP service or use its desktop app database.
+It returns groups only after the batch finishes. Logs disclose missing models;
+successful execution without AI models is NOT equivalent to full AI analysis.
+
+WHAT IS MEASURED
+.workbench/runs/<run>/resources.json records wall time, sampled worker+children
+RSS and cache disk bytes before/after. stdout.json and stderr.log are retained.
+RSS is sampled every ~0.4 seconds; very brief peaks can be missed. Shared pages
+can be double-counted. GPU memory and total UI RAM are not measured.
+Cache directory bytes omit some filesystem overhead; this is not total install
+size. Model manifest disk sizes are reported separately. No ETA is invented.
+
+CURRENT BOUNDARIES
+- Facet identity, reference-person UI, semantic search, learning, custom ranking,
+  RAW detail decoding and ZIP export are NOT implemented yet.
+- Facet numerical checks are optional additional observations. They do not
+  automatically replace Pelli scores or prove more accurate than Pelli.
+- Facet raster processing is full-resolution RGB converted to 8 bits, not a
+  RAW/HDR colour-managed measurement. Files over 60 MP and multi-frame images
+  are refused rather than silently downsampled. RAW receives unsupported status.
+- One analysis job runs at a time. Previewing remains available while it runs.
+  Decisions are temporarily disabled during jobs to avoid changing their input.
+- Pelli group IDs are not used to persist decisions: decisions track image paths.
+  Renamed/moved files need explicit reconciliation in a future version.
+- Saved catalogues can be reopened but are snapshots, not live filesystem views.
+- Paired Pelli RAW/JPEG export is refused until a verified companion map exists.
+  Sidecars and associated files are not copied automatically in this prototype.
+- Copy export is not transactionally atomic across files. Cancellation/failure
+  leaves a partial batch with an incomplete receipt. Nothing is overwritten.
+- Facet cache identity includes path, size, mtime, recipe, dependency versions,
+  and hashes of the three reused source files. Content changes that preserve
+  both file size and timestamp are not detected; this is not a content hash.
+- This Python UI and Facet integration have been tested; real Pelli execution
+  remains unverified until the native engine and models are available.
+
+FILES TO UNDERSTAND
+cull_workbench/app.py           native Python UI and background jobs
+cull_workbench/core.py          catalogue, saved decisions, explicit copy export
+cull_workbench/engines.py       command adapter, cancellation, resource logging
+cull_workbench/facet_worker.py  isolated access to real Facet numerical functions
+WORKFLOW_SPECIFICATION.txt      specification, source chains and staging decisions
+
+ACKNOWLEDGMENTS
+Pelli Instant: https://github.com/Synapsr/Pelli-Instant (Synapsr, MIT)
+Facet: https://github.com/ncoevoet/facet (Nicolas Coevoet, MIT)
+The upstream repositories remain unchanged. Their LICENSE and third-party notices
+remain in their directories. This is an independent integration prototype, not an
+endorsed upstream release. A distributable installer still needs a complete
+dependency/model license inventory and packaged notices.

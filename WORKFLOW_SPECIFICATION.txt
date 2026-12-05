@@ -1,0 +1,116 @@
+HISTORICAL / SUPERSEDED — the dual-engine plan below is no longer approved.
+Retained as evidence; not an implementation instruction. PRODUCT_SPEC.md is
+authoritative. See ARCHITECTURE.md and DEVELOPMENT_STATUS.md for the reconciled
+Facet-only direction and approval gates. Do not resume the old integration.
+
+SPECIFICATION AND IMPLEMENTATION MAP
+
+CURRENT CUSTOMER EXPERIENCE
+Import -> choose an approach -> compare sequences -> keep photographs -> copy.
+The UI presents outcomes, not engine names, JSON, executable selection or raw
+numerical diagnostics. Technical adapters remain behind the workflow.
+Optional delivery target is advisory; no automatic rejection to hit that count.
+People identification remains visibly unavailable until its adapter exists.
+The fallback in cull_workbench/journey.py groups by actual EXIF capture time and
+camera identity (2-second adjacent gap, maximum 12-second span). Unknown metadata
+stays individual. This is NOT a replacement for visual grouping accuracy.
+When the compiled engine and Standard model files are present, preparation uses
+the existing engine instead. The native path still needs end-to-end validation.
+Gallery previews are paginated and decoded by one background worker, not all
+10,000 at once. Groups are suggestions; keeping is an explicit per-photo action.
+
+Product: local desktop culling for thousands of photographs. Photographer chooses
+meaningful moments; software supplies measurements and recommendations; approval
+remains explicit. Python coordinates native engines without rewriting algorithms.
+
+1. IMPORT AND PREVIEW — Pelli preferred for production
+   cull-decode/src/lib.rs: scan_folder -> load_preview.
+   Required input: folder. Output: assets, metadata, RAW/JPEG associations, previews.
+   Prototype: Python inventory and raster previews; Pelli import once installed.
+   RAW preview and pairing are not imitated by the Python inventory.
+
+2. PEOPLE AND REFERENCE IDENTITIES — Facet
+   models/model_manager.py: build_face_analyzer/build_permissive_face_analyzer
+   -> analyzers/face_permissive.py: analyze_faces
+   -> faces/clusterer.py: cluster_faces/match_face_to_person
+   -> person naming and correction via Facet database/API integration.
+   Needs decoded images, compatible face embeddings and a person database.
+   Optional before browsing by person. Covered/uncertain faces need manual review.
+   Planned, NOT implemented in this prototype.
+
+3. SIMILAR MOMENTS — Pelli
+   cull-engine/src/pipeline.rs: analyze_image_with_detail
+   -> cull-ml/src/lib.rs: ModelSet analysis
+   -> cull-analysis/src/lib.rs: PhotoFacts -> group_similar -> assess.
+   Depends on metadata, hashes, technical metrics and available face/visual data.
+   Preserve this bundle initially. Returning fewer inputs changes grouping.
+   Current adapter: cull-cli/src/main.rs analyze --json -> ProjectData.
+   Singletons retained. Group selection persists by member photo paths, not
+   transient engine group numbers.
+
+4. EVENTS, LOCATIONS, SEMANTIC SEARCH — Pelli/Facet plus application
+   Pelli split_scenes supplies time-based scenes, not guaranteed event names.
+   Facet api/routers/search.py semantic_candidates/api_search requires its own
+   compatible indexed photo embeddings. GPS/place naming is separate integration.
+   Planned, NOT implemented; do not infer venues or events from a time gap alone.
+
+5. CREATIVE SELECTION — Python
+   Present groups, expand photographs, choose moments. Never treat an AI-selected
+   photograph as human-approved. Prototype supports saved chosen/approved IDs.
+   Manual regrouping, face correction and richer comparison remain future work.
+
+6. BASELINE QUALITY — Pelli; OPTIONAL ADDITIONAL CHECKS — Facet
+   Pelli already assesses focus, exposure and available face observations while
+   preparing its baseline. Save and reuse, do not describe this work as deferred.
+   Facet analyzers/technical.py get_sharpness_data/get_histogram_data are callable
+   independently with numpy/OpenCV. The prototype imports their real source in
+   an isolated worker; no model inference or full gallery initialization.
+   For chosen raster photographs only, full-resolution 8-bit RGB measurements
+   are cached with source/recipe/input provenance. RAW is not substituted with a
+   thumbnail. These checks overlap Pelli and are an integration demonstration,
+   not an established quality upgrade or a second score to average with Pelli.
+   Optional identity, smile/expression and aesthetic models require their own
+   adapters and commercially appropriate model choices. Head pose is not gaze.
+
+7. PRIORITY-BASED RANKING — Python using saved observations
+   Pelli assessment supplies a baseline. Custom weights, important-person face
+   correspondence and learned preferences require new integration. Facet's
+   personal ranker assumes its own labels/features/database, so is not plug-in
+   support for arbitrary Pelli scores. Prototype displays Pelli scores unchanged.
+
+8. APPROVAL AND EXPORT — Python
+   Explicit approval -> preflight files -> copy into a unique output folder.
+   No deletion, moving originals or automatic approval. Partial export has receipt.
+   Verified RAW/JPEG companion mapping and ZIP remain future additions.
+
+STAGING: WHAT CAN BE HIDDEN BEHIND USEFUL ACTIVITY?
+Inventory and preview loading can overlap an analysis subprocess. Photographer
+can browse files while Pelli analyzes; the UI must say grouping is still running.
+The current batch CLI has NullSink events and final JSON only. It cannot provide
+finished groups progressively to this adapter. Live incremental groups require
+a later worker/event integration; group membership can change during analysis.
+Reviewing completed shoots can overlap future queued work, but do not run both
+heavy engines blindly: they compete for CPU/RAM. Prototype runs one job at a time.
+Optional Facet checks run only after explicit moment selection and do not delay
+opening a shoot. Do not hide mandatory work behind pointless interaction.
+
+DEPENDENCY ORDER
+Folder -> decode/metadata -> Pelli observations -> similarity groups -> review
+Folder -> optional Facet face embeddings -> people -> person-filtered review
+Chosen moments -> optional Facet checks -> extra observations -> final approval
+Final approved photo IDs -> verified source files -> export
+
+CAPACITY AND PERFORMANCE
+We can calculate model file sizes from Pelli's manifest and measure installed
+files now. Runtime RAM, throughput, grouping accuracy and time saved on a shoot
+are unknown until measured with the relevant engine, hardware and photographs.
+Synthetic tests check correctness of orchestration; they cannot prove wedding
+accuracy, face recognition, RAW support or representative 10,000-photo speed.
+Logs record elapsed time, sampled worker RSS and cache growth, separately from
+model sizes. Do not extrapolate a small synthetic run to a customer promise.
+
+ACCEPTED SPECIFICATION TRADE-OFF
+Use specification section 8: baseline analysis may run upfront when preserving
+the existing engine is more efficient/reliable. Creative selection is still a
+separate user decision. Optional extra work remains selectable. This does not
+promise the original hypothetical 10,000-to-1,000 baseline-analysis reduction.

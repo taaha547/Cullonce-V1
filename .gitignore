@@ -1,0 +1,12 @@
+.venv/
+.uv-cache/
+.workbench/
+__pycache__/
+.checkpoints/
+# Independent upstream Git checkouts, preserved separately (not submodules yet).
+facet/
+Pelli-Instant/
+.runtime/
+.projects/
+.provision-cache/
+.runtime-rebuild/
