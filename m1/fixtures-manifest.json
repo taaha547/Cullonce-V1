@@ -1,0 +1,14 @@
+{
+  "source": "scikit-image v0.25.2, astronaut NASA/public domain; camera Lav Varshney/CC0",
+  "derived": "Six JPEG brightness variants with explicitly constructed timestamps for grouping. Not an accuracy or performance benchmark.",
+  "files": {
+    "astronaut-variation-0.jpg": "6db498cdee80a38864a60cc85c446592cf4d81c1604db933f335a71db0f528cb",
+    "astronaut-variation-1.jpg": "a5c664e896c764ffaa52fa2bd2293efecb6efe4e747db7cf739085b9ff9eb3c7",
+    "astronaut-variation-2.jpg": "e834a07df7ec4a71d28c461019a36cc8761740a159ac1a10ca3fd4cbeb64f124",
+    "astronaut.png": "88431cd9653ccd539741b555fb0a46b61558b301d4110412b5bc28b5e3ea6cb5",
+    "camera-variation-0.jpg": "5db8d55506e4455c2f0681717d4c56db8504d762d6d1eb4c943cc7de919c93a9",
+    "camera-variation-1.jpg": "b36c580342d17c2d80dfe3bd3a672a93a77cec0c96da5845241c35e1de4d68ec",
+    "camera-variation-2.jpg": "847126cd2c2ebab8bcb3318927f4022fcb8bebb4fad92c9344bb705958020bad",
+    "camera.png": "b0793d2adda0fa6ae899c03989482bff9a42d3d5690fc7e3648f2795d730c23a"
+  }
+}

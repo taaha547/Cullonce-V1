@@ -1,0 +1,79 @@
+[
+  {
+    "name": "ortools",
+    "version": "9.15.6755",
+    "license": "Apache 2.0",
+    "notice_files": [
+      "ortools-9.15.6755.dist-info/LICENSE"
+    ]
+  },
+  {
+    "name": "absl-py",
+    "version": "2.5.1",
+    "license": "Apache-2.0",
+    "notice_files": [
+      "absl_py-2.5.1.dist-info/licenses/AUTHORS",
+      "absl_py-2.5.1.dist-info/licenses/LICENSE"
+    ]
+  },
+  {
+    "name": "immutabledict",
+    "version": "4.3.1",
+    "license": "MIT",
+    "notice_files": [
+      "immutabledict-4.3.1.dist-info/licenses/LICENSE"
+    ]
+  },
+  {
+    "name": "pandas",
+    "version": "3.1.2",
+    "license": "BSD-3-Clause",
+    "notice_files": [
+      "pandas-3.1.2.dist-info/licenses/LICENSE",
+      "pandas-3.1.2.dist-info/licenses/LICENSES/BOTTLENECK_LICENCE",
+      "pandas-3.1.2.dist-info/licenses/LICENSES/DATEUTIL_LICENSE",
+      "pandas-3.1.2.dist-info/licenses/LICENSES/HAVEN_LICENSE",
+      "pandas-3.1.2.dist-info/licenses/LICENSES/HAVEN_MIT",
+      "pandas-3.1.2.dist-info/licenses/LICENSES/KLIB_LICENSE",
+      "pandas-3.1.2.dist-info/licenses/LICENSES/MUSL_LICENSE",
+      "pandas-3.1.2.dist-info/licenses/LICENSES/NUMPY_LICENSE",
+      "pandas-3.1.2.dist-info/licenses/LICENSES/PACKAGING_LICENSE",
+      "pandas-3.1.2.dist-info/licenses/LICENSES/PSF_LICENSE",
+      "pandas-3.1.2.dist-info/licenses/LICENSES/PYPERCLIP_LICENSE",
+      "pandas-3.1.2.dist-info/licenses/LICENSES/PYUPGRADE_LICENSE",
+      "pandas-3.1.2.dist-info/licenses/LICENSES/SAS7BDAT_LICENSE",
+      "pandas-3.1.2.dist-info/licenses/LICENSES/STATSBASE_JL_LICENSE",
+      "pandas-3.1.2.dist-info/licenses/LICENSES/ULTRAJSON_LICENSE",
+      "pandas-3.1.2.dist-info/licenses/LICENSES/XSIMD_LICENSE",
+      "pandas-3.1.2.dist-info/licenses/subprojects/fast_float-8.2.10/LICENSE-APACHE",
+      "pandas-3.1.2.dist-info/licenses/subprojects/fast_float-8.2.10/LICENSE-BOOST",
+      "pandas-3.1.2.dist-info/licenses/subprojects/fast_float-8.2.10/LICENSE-MIT"
+    ]
+  },
+  {
+    "name": "protobuf",
+    "version": "6.33.6",
+    "license": "3-Clause BSD License",
+    "notice_files": [
+      "protobuf-6.33.6.dist-info/LICENSE"
+    ]
+  },
+  {
+    "name": "python-dateutil",
+    "version": "4.0.0",
+    "license": "BSD-3-Clause",
+    "notice_files": [
+      "python_dateutil-4.0.0.dist-info/licenses/AUTHORS.md",
+      "python_dateutil-4.0.0.dist-info/licenses/LICENSE"
+    ]
+  },
+  {
+    "name": "tzdata",
+    "version": "2026.6",
+    "license": "Apache-2.0",
+    "notice_files": [
+      "tzdata-2026.6.dist-info/licenses/LICENSE",
+      "tzdata-2026.6.dist-info/licenses/licenses/LICENSE_APACHE"
+    ]
+  }
+]
